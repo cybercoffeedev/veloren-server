@@ -1,0 +1,11 @@
+services:
+  game-server:
+    build: .
+    stdin_open: true
+    tty: true
+    container_name: veloren-game-server
+    restart: on-failure:0
+    volumes:
+        - "./userdata:/opt/userdata"
+    environment:
+        - RUST_LOG=debug,common::net=info
